@@ -128,14 +128,18 @@ function quickView(){
  const types=workPicker(work?'작업 유형 추가':'작업 유형','quick.kind');
  const activeWork=project.works.length>1?select('검토 중인 작업','quick.work',work.id,Object.fromEntries(project.works.map(item=>[item.id,(item.values.zone||workLabel(item))+' · '+workLabel(item)]))):'';
  return '<a class="skip-link" href="#quick-main">본문으로 건너뛰기</a>'+
- '<header class="quick-top"><a class="quick-brand" href="#quick-main">소규모 시설공사 검토 도우미</a>'+
- action('상세 검토','step','',work?1:0)+'</header>'+
- '<main class="quick-main" id="quick-main" tabindex="-1"><div class="quick-heading">'+
- '<div><h1 tabindex="-1">공사 전 간편 검토</h1><p>작업 유형을 선택하거나 직접 구성해 물량과 착공 전 확인 사항을 정리하세요.</p></div>'+
- action('새 검토','quickNew')+'</div><p id="status" class="quick-status" role="status">'+x(message)+'</p>'+
+ '<header class="review-hero"><div class="review-hero-inner"><h1 tabindex="-1">소규모 시설공사 검토 도우미</h1></div></header>'+
+ '<main class="quick-main" id="quick-main" tabindex="-1"><nav class="review-paths" aria-label="검토 방식">'+
+ '<section class="review-path review-path-quick" aria-labelledby="quick-path-title"><h2 id="quick-path-title">공사 전 간편 검토</h2>'+
+ '<p>작업 유형과 치수를 입력해 예상 공사비와 착공 전 확인 사항을 빠르게 정리합니다.</p>'+
+ '<a class="btn review-start" href="#quick-input-title">간편 검토 시작</a></section>'+
+ '<section class="review-path review-path-detail" aria-labelledby="detail-path-title"><h2 id="detail-path-title">소규모 시설공사 상세 검토</h2>'+
+ '<p>공법과 산출 근거를 검토하고, 업체 견적을 비교해 결재용 검토서를 작성합니다.</p>'+
+ action('상세 검토 열기','step','',work?1:0)+'</section></nav>'+
+ '<div class="quick-workspace-tools"><p id="status" class="quick-status" role="status">'+x(message)+'</p>'+action('새 검토','quickNew')+'</div>'+
  '<details class="quick-details quick-projects"><summary>저장된 검토와 예시 열기</summary>'+
  projectPicker+'<div class="toolbar" aria-label="예시 프로젝트">'+shop+'</div></details>'+
- '<div class="quick-layout"><section class="card quick-input" aria-labelledby="quick-input-title"><h2 id="quick-input-title">작업 입력'+example(project)+'</h2>'+
+ '<div class="quick-layout"><section class="card quick-input" aria-labelledby="quick-input-title"><h2 id="quick-input-title" tabindex="-1">간편 검토 작업 입력'+example(project)+'</h2>'+
  field('공사명','p.name',project.name)+types+activeWork+(work?quickControls(work)+'<a class="quick-jump" href="#quick-result-title">검토 결과 보기</a>':'')+'</section>'+
  '<section class="card quick-result" aria-labelledby="quick-result-title"><h2 id="quick-result-title" tabindex="-1">사전 검토 결과</h2>'+
  '<div id="quick-summary">'+quickSummary()+'</div>'+
